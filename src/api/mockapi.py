@@ -12,10 +12,7 @@ class MockApi(VacancyAPI):
                     "alternate_url": "https://hh.ru/vacancy/132167779",
                     "employer": {"id": "1740", "name": "Яндекс"},
                     "area": {"id": "66", "name": "Нижний Новгород"},
-                    "snippet": {
-                        "requirement": "Знание Python или C++",
-                        "responsibility": "Разработка сервисов"
-                    },
+                    "snippet": {"requirement": "Знание Python или C++", "responsibility": "Разработка сервисов"},
                     "schedule": {"id": "fullDay", "name": "Полный день"},
                     "experience": {"id": "noExperience", "name": "Нет опыта"},
                 },
@@ -28,7 +25,7 @@ class MockApi(VacancyAPI):
                     "area": {"id": "1", "name": "Москва"},
                     "snippet": {
                         "requirement": "Python, Django/FastAPI",
-                        "responsibility": "Разработка backend сервисов"
+                        "responsibility": "Разработка backend сервисов",
                     },
                     "schedule": {"id": "fullDay", "name": "Полный день"},
                     "experience": {"id": "between1And3", "name": "1–3 года"},
@@ -40,15 +37,11 @@ class MockApi(VacancyAPI):
                     "alternate_url": "https://hh.ru/vacancy/132167781",
                     "employer": {"id": "1740", "name": "Яндекс"},
                     "area": {"id": "2", "name": "Санкт-Петербург"},
-                    "snippet": {
-                        "requirement": "SQL, Python, Spark",
-                        "responsibility": "Пайплайны данных"
-                    },
+                    "snippet": {"requirement": "SQL, Python, Spark", "responsibility": "Пайплайны данных"},
                     "schedule": {"id": "remote", "name": "Удалённая работа"},
                     "experience": {"id": "between3And6", "name": "3–6 лет"},
                 },
             ],
-
             "15478": [  # VK
                 {
                     "id": "232167779",
@@ -57,10 +50,7 @@ class MockApi(VacancyAPI):
                     "alternate_url": "https://hh.ru/vacancy/232167779",
                     "employer": {"id": "15478", "name": "VK"},
                     "area": {"id": "1", "name": "Москва"},
-                    "snippet": {
-                        "requirement": "Python, Django, PostgreSQL",
-                        "responsibility": "Разработка API"
-                    },
+                    "snippet": {"requirement": "Python, Django, PostgreSQL", "responsibility": "Разработка API"},
                     "schedule": {"id": "fullDay", "name": "Полный день"},
                     "experience": {"id": "between1And3", "name": "1–3 года"},
                 },
@@ -73,7 +63,7 @@ class MockApi(VacancyAPI):
                     "area": {"id": "2", "name": "Санкт-Петербург"},
                     "snippet": {
                         "requirement": "Async Python, Redis, Kafka",
-                        "responsibility": "Высоконагруженные сервисы"
+                        "responsibility": "Высоконагруженные сервисы",
                     },
                     "schedule": {"id": "remote", "name": "Удалённая работа"},
                     "experience": {"id": "between3And6", "name": "3–6 лет"},
@@ -85,15 +75,11 @@ class MockApi(VacancyAPI):
                     "alternate_url": "https://hh.ru/vacancy/232167781",
                     "employer": {"id": "15478", "name": "VK"},
                     "area": {"id": "1", "name": "Москва"},
-                    "snippet": {
-                        "requirement": "React, TypeScript",
-                        "responsibility": "UI разработка"
-                    },
+                    "snippet": {"requirement": "React, TypeScript", "responsibility": "UI разработка"},
                     "schedule": {"id": "fullDay", "name": "Полный день"},
                     "experience": {"id": "between1And3", "name": "1–3 года"},
                 },
             ],
-
             "3529": [  # Sber
                 {
                     "id": "332167779",
@@ -102,10 +88,7 @@ class MockApi(VacancyAPI):
                     "alternate_url": "https://hh.ru/vacancy/332167779",
                     "employer": {"id": "3529", "name": "Сбер"},
                     "area": {"id": "1", "name": "Москва"},
-                    "snippet": {
-                        "requirement": "Python, REST API",
-                        "responsibility": "Финансовые сервисы"
-                    },
+                    "snippet": {"requirement": "Python, REST API", "responsibility": "Финансовые сервисы"},
                     "schedule": {"id": "fullDay", "name": "Полный день"},
                     "experience": {"id": "between1And3", "name": "1–3 года"},
                 },
@@ -116,10 +99,7 @@ class MockApi(VacancyAPI):
                     "alternate_url": "https://hh.ru/vacancy/332167780",
                     "employer": {"id": "3529", "name": "Сбер"},
                     "area": {"id": "2", "name": "Санкт-Петербург"},
-                    "snippet": {
-                        "requirement": "ML, Python, Pandas",
-                        "responsibility": "Модели машинного обучения"
-                    },
+                    "snippet": {"requirement": "ML, Python, Pandas", "responsibility": "Модели машинного обучения"},
                     "schedule": {"id": "remote", "name": "Удалёнка"},
                     "experience": {"id": "between3And6", "name": "3–6 лет"},
                 },
@@ -130,10 +110,7 @@ class MockApi(VacancyAPI):
                     "alternate_url": "https://hh.ru/vacancy/332167781",
                     "employer": {"id": "3529", "name": "Сбер"},
                     "area": {"id": "1", "name": "Москва"},
-                    "snippet": {
-                        "requirement": "Java, Spring",
-                        "responsibility": "Backend разработка"
-                    },
+                    "snippet": {"requirement": "Java, Spring", "responsibility": "Backend разработка"},
                     "schedule": {"id": "fullDay", "name": "Полный день"},
                     "experience": {"id": "between1And3", "name": "1–3 года"},
                 },

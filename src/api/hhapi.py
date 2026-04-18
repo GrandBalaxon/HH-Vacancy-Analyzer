@@ -4,7 +4,7 @@ from typing import Any, cast
 
 import requests
 
-from src.base_api import VacancyAPI
+from src.api.base_api import VacancyAPI
 
 logger = logging.getLogger("HeadHunterApi")
 

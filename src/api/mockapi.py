@@ -1,4 +1,4 @@
-from src.base_api import VacancyAPI
+from src.api.base_api import VacancyAPI
 
 
 class MockApi(VacancyAPI):

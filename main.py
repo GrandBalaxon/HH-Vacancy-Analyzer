@@ -1,7 +1,7 @@
 import time
 
-from src.hhapi import HeadHunterApi
-from src.mockapi import MockApi
+from src.api.hhapi import HeadHunterApi
+from src.api.mockapi import MockApi
 
 COMPANIES = {
     "Yandex": "1740",

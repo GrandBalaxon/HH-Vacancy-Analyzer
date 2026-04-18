@@ -1,11 +1,16 @@
 from configparser import ConfigParser
+from pathlib import Path
 
 
 def config(filename="database.ini", section="postgresql"):
+    base_dir = Path(__file__).resolve().parent.parent  # корень проекта
+    file_path = base_dir / filename
+
     # create a parser
     parser = ConfigParser()
     # read config file
-    parser.read(filename)
+    parser.read(file_path)
+
     db = {}
     if parser.has_section(section):
         params = parser.items(section)

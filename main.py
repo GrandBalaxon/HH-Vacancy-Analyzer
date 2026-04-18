@@ -2,6 +2,7 @@ import time
 
 from src.api.hhapi import HeadHunterApi
 from src.api.mockapi import MockApi
+from src.config import config
 
 COMPANIES = {
     "Yandex": "1740",
@@ -52,3 +53,5 @@ if __name__ == "__main__":
             vacancies[name] = []
 
         time.sleep(1)
+
+    params = config()

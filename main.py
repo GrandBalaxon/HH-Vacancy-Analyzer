@@ -3,6 +3,7 @@ import time
 from src.api.hhapi import HeadHunterApi
 from src.api.mockapi import MockApi
 from src.config import config
+from src.db_manager import DBManager
 
 COMPANIES = {
     "Yandex": "1740",
@@ -41,17 +42,20 @@ if __name__ == "__main__":
 
     companies = COMPANIES if isinstance(api, HeadHunterApi) else FALLBACK_COMPANIES
 
-    vacancies = {}
+    vacancies = []
 
     for name, employer_id in companies.items():
         print(f"Загружаем вакансии для {name}...")
 
         try:
-            vacancies[name] = api.get_employers_vacancies(employer_id)
+            vacancies.extend(api.get_employers_vacancies(employer_id))
         except Exception as e:
             print(f"Ошибка для {name}: {e}")
-            vacancies[name] = []
 
         time.sleep(1)
 
     params = config()
+
+    database = DBManager("hh_vacancy_analyzer", params)
+    database.create_database()
+    database.save_data_to_database(vacancies)

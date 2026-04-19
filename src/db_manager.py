@@ -5,51 +5,112 @@ logger = logging.getLogger("db_manager")
 
 
 class DBManager:
-    """Класс для работы с базой данных."""
+    """Класс для работы с базой данных.
+
+    Attributes:
+        database_name (str): Имя базы данных
+        params (dict): Словарь postgres параметров
+    """
 
     def __init__(self, database_name: str, params: dict):
         self.database_name = database_name
         self.params = params
 
-        self._create_database()
-
-    def _create_database(self):
+    def create_database(self) -> None:
         """Создание базы данных и таблиц для сохранения данных о работодателе и вакансиях."""
 
-        conn = psycopg2.connect(dbname='postgres', **self.params)
+        conn = psycopg2.connect(dbname="postgres", **self.params)
         conn.autocommit = True
-        cur = conn.cursor()
 
-        cur.execute(f"DROP DATABASE {self.database_name}")
-        cur.execute(f"CREATE DATABASE {self.database_name}")
-
-        conn.close()
+        try:
+            with conn.cursor() as cur:
+                cur.execute(f"DROP DATABASE IF EXISTS {self.database_name}")
+                cur.execute(f"CREATE DATABASE {self.database_name}")
+        finally:
+            conn.close()
 
         conn = psycopg2.connect(dbname=self.database_name, **self.params)
 
-        with conn.cursor() as cur:
-            cur.execute("""
-                CREATE TABLE employers (
-                    employer_id INT PRIMARY KEY,
-                    name VARCHAR NOT NULL,
-                    url VARCHAR NOT NULL
-                )
-            """)
+        try:
+            with conn.cursor() as cur:
+                cur.execute("""
+                        CREATE TABLE employers (
+                            employer_id VARCHAR PRIMARY KEY,
+                            name VARCHAR NOT NULL,
+                            url VARCHAR NOT NULL
+                        )
+                    """)
 
-        with conn.cursor() as cur:
-            cur.execute("""
-                CREATE TABLE vacancies (
-                    vacancy_id INT PRIMARY KEY,
-                    name VARCHAR NOT NULL,
-                    salary_from VARCHAR(10),
-                    salary_to VARCHAR(10),
-                    url VARCHAR NOT NULL,
-                    employer_id INT REFERENCES employers(employer_id)
-                )
-            """)
+                cur.execute("""
+                        CREATE TABLE vacancies (
+                            vacancy_id VARCHAR PRIMARY KEY,
+                            name VARCHAR NOT NULL,
+                            salary_from INT,
+                            salary_to INT,
+                            url VARCHAR NOT NULL,
+                            employer_id VARCHAR NOT NULL REFERENCES employers(employer_id)
+                        )
+                    """)
 
-        conn.commit()
-        conn.close()
+            conn.commit()
+            logger.info("База данных и таблицы успешно созданы.")
+
+        finally:
+            conn.close()
+
+    def save_data_to_database(self, data: list[dict]) -> None:
+        """Сохранение данных о работодателях и вакансиях в базу данных."""
+
+        conn = psycopg2.connect(dbname=self.database_name, **self.params)
+
+        try:
+            with conn.cursor() as cur:
+                for vacancy in data:
+                    employer = vacancy.get("employer", {})
+                    employer_id = employer.get("id")
+                    employer_name = employer.get("name")
+                    employer_url = f"https://hh.ru/employer/{employer_id}"
+
+                    # Вставка данных в таблицу работодателя
+                    cur.execute(
+                        """
+                        INSERT INTO employers (employer_id, name, url)
+                        VALUES (%s, %s, %s)
+                        ON CONFLICT (employer_id) DO NOTHING
+                    """,
+                        (employer_id, employer_name, employer_url),
+                    )
+
+                    salary = vacancy.get("salary")
+                    salary_from = salary.get("from") if salary else None
+                    salary_to = salary.get("to") if salary else None
+
+                    vacancy_id = vacancy.get("id")
+                    vacancy_name = vacancy.get("name")
+                    vacancy_url = vacancy.get("alternate_url")
+
+                    # Вставка данных в таблицу вакансий
+                    cur.execute(
+                        """
+                        INSERT INTO vacancies (
+                            vacancy_id,
+                            name,
+                            salary_from,
+                            salary_to,
+                            url,
+                            employer_id
+                        )
+                        VALUES (%s, %s, %s, %s, %s, %s)
+                        ON CONFLICT (vacancy_id) DO NOTHING
+                    """,
+                        (vacancy_id, vacancy_name, salary_from, salary_to, vacancy_url, employer_id),
+                    )
+
+            conn.commit()
+            logger.info("Данные успешно сохранены в БД.")
+
+        finally:
+            conn.close()
 
     def get_companies_and_vacancies_count(self):
         """получает список всех компаний и количество вакансий у каждой компании."""

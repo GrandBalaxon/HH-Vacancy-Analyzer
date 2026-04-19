@@ -61,7 +61,7 @@ class HeadHunterApi(VacancyAPI):
         """
         url = f"{self.BASE_URL}/vacancies"
 
-        params = {"employer_id": employer_id, "area": self._search_area, "per_page": 20}
+        params = {"employer_id": employer_id, "area": self._search_area, "per_page": 20, "page": 0}
 
         vacancies = []
         data = self._make_request(url, params=params, headers=self.HEADERS)

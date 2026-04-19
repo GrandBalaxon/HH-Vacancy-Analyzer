@@ -57,5 +57,11 @@ if __name__ == "__main__":
     params = config()
 
     database = DBManager("hh_vacancy_analyzer", params)
+
     database.create_database()
     database.save_data_to_database(vacancies)
+
+    companies = database.get_companies_and_vacancies_count()
+
+    for name, count in companies:
+        print(f"{name}: {count} вакансий")

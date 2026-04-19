@@ -114,7 +114,23 @@ class DBManager:
 
     def get_companies_and_vacancies_count(self):
         """получает список всех компаний и количество вакансий у каждой компании."""
-        pass
+        conn = psycopg2.connect(dbname=self.database_name, **self.params)
+
+        try:
+            with conn.cursor() as cur:
+                cur.execute("""
+                    SELECT e.name, COUNT(v.vacancy_id)
+                    FROM employers e
+                    LEFT JOIN vacancies v ON e.employer_id = v.employer_id
+                    GROUP BY e.name
+                """)
+
+                result = cur.fetchall()
+
+            return result
+
+        finally:
+            conn.close()
 
     def get_all_vacancies(self):
         """Метод для получения списка всех вакансий с указанием названия компании, названия вакансии и зарплаты и

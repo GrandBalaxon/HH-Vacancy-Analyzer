@@ -135,7 +135,27 @@ class DBManager:
     def get_all_vacancies(self):
         """Метод для получения списка всех вакансий с указанием названия компании, названия вакансии и зарплаты и
         ссылки на вакансию."""
-        pass
+        conn = psycopg2.connect(dbname=self.database_name, **self.params)
+
+        try:
+            with conn.cursor() as cur:
+                cur.execute("""
+                            SELECT 
+                                e.name AS company_name,
+                                v.name AS vacancy_name,
+                                v.salary_from,
+                                v.salary_to,
+                                v.url
+                            FROM employers e
+                            INNER JOIN vacancies v ON e.employer_id = v.employer_id;
+                        """)
+
+                result = cur.fetchall()
+
+            return result
+
+        finally:
+            conn.close()
 
     def get_avg_salary(self):
         """Метод для получения средней зарплаты по вакансиям."""

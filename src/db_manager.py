@@ -121,8 +121,10 @@ class DBManager:
                 cur.execute("""
                     SELECT e.name, COUNT(v.vacancy_id)
                     FROM employers e
-                    LEFT JOIN vacancies v ON e.employer_id = v.employer_id
+                    LEFT JOIN vacancies v 
+                        ON e.employer_id = v.employer_id
                     GROUP BY e.name
+                    ORDER BY COUNT(v.vacancy_id) DESC
                 """)
 
                 result = cur.fetchall()
@@ -225,7 +227,7 @@ class DBManager:
                     FROM employers e
                     INNER JOIN vacancies v 
                         ON e.employer_id = v.employer_id
-                    WHERE name ILIKE %s
+                    WHERE v.name ILIKE %s
                 """,
                     (f"%{keyword}%",),
                 )

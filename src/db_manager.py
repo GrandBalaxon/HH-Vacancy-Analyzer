@@ -112,7 +112,7 @@ class DBManager:
         finally:
             conn.close()
 
-    def get_companies_and_vacancies_count(self):
+    def get_companies_and_vacancies_count(self) -> list[tuple]:
         """получает список всех компаний и количество вакансий у каждой компании."""
         conn = psycopg2.connect(dbname=self.database_name, **self.params)
 
@@ -132,7 +132,7 @@ class DBManager:
         finally:
             conn.close()
 
-    def get_all_vacancies(self):
+    def get_all_vacancies(self) -> list[tuple]:
         """Метод для получения списка всех вакансий с указанием названия компании, названия вакансии и зарплаты и
         ссылки на вакансию."""
         conn = psycopg2.connect(dbname=self.database_name, **self.params)
@@ -147,7 +147,8 @@ class DBManager:
                         v.salary_to,
                         v.url
                     FROM employers e
-                    INNER JOIN vacancies v ON e.employer_id = v.employer_id;
+                    INNER JOIN vacancies v 
+                        ON e.employer_id = v.employer_id;
                 """)
 
                 result = cur.fetchall()
@@ -172,7 +173,7 @@ class DBManager:
 
                 result = cur.fetchone()
 
-            return round(result[0])
+            return round(result[0]) if result[0] is not None else None
 
         finally:
             conn.close()
@@ -184,12 +185,15 @@ class DBManager:
         try:
             with conn.cursor() as cur:
                 cur.execute("""
-                    SELECT
-                        name,
-                        salary_from,
-                        salary_to,
-                        url
-                    FROM vacancies
+                    SELECT 
+                        e.name AS company_name,
+                        v.name AS vacancy_name,
+                        v.salary_from,
+                        v.salary_to,
+                        v.url
+                    FROM employers e
+                    INNER JOIN vacancies v 
+                        ON e.employer_id = v.employer_id
                     WHERE COALESCE(salary_from, salary_to) > (
                         SELECT AVG(COALESCE(salary_from, salary_to))
                         FROM vacancies
@@ -212,7 +216,15 @@ class DBManager:
             with conn.cursor() as cur:
                 cur.execute(
                     """
-                    SELECT * FROM vacancies
+                    SELECT 
+                        e.name AS company_name,
+                        v.name AS vacancy_name,
+                        v.salary_from,
+                        v.salary_to,
+                        v.url
+                    FROM employers e
+                    INNER JOIN vacancies v 
+                        ON e.employer_id = v.employer_id
                     WHERE name ILIKE %s
                 """,
                     (f"%{keyword}%",),

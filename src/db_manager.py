@@ -140,15 +140,15 @@ class DBManager:
         try:
             with conn.cursor() as cur:
                 cur.execute("""
-                            SELECT 
-                                e.name AS company_name,
-                                v.name AS vacancy_name,
-                                v.salary_from,
-                                v.salary_to,
-                                v.url
-                            FROM employers e
-                            INNER JOIN vacancies v ON e.employer_id = v.employer_id;
-                        """)
+                    SELECT 
+                        e.name AS company_name,
+                        v.name AS vacancy_name,
+                        v.salary_from,
+                        v.salary_to,
+                        v.url
+                    FROM employers e
+                    INNER JOIN vacancies v ON e.employer_id = v.employer_id;
+                """)
 
                 result = cur.fetchall()
 
@@ -157,13 +157,51 @@ class DBManager:
         finally:
             conn.close()
 
-    def get_avg_salary(self):
+    def get_avg_salary(self) -> float | None:
         """Метод для получения средней зарплаты по вакансиям."""
-        pass
+        conn = psycopg2.connect(dbname=self.database_name, **self.params)
 
-    def get_vacancies_with_higher_salary(self):
-        """Метод для получения списка всех вакансий, у которых зарплата выше средней по всем вакансиям."""
-        pass
+        try:
+            with conn.cursor() as cur:
+                cur.execute("""
+                    SELECT AVG(
+                        COALESCE(salary_from, salary_to)
+                    )
+                    FROM vacancies;
+                """)
+
+                result = cur.fetchone()
+
+            return round(result[0])
+
+        finally:
+            conn.close()
+
+    def get_vacancies_with_higher_salary(self) -> list[tuple]:
+        """Получает список вакансий с зарплатой выше средней."""
+        conn = psycopg2.connect(dbname=self.database_name, **self.params)
+
+        try:
+            with conn.cursor() as cur:
+                cur.execute("""
+                    SELECT
+                        name,
+                        salary_from,
+                        salary_to,
+                        url
+                    FROM vacancies
+                    WHERE COALESCE(salary_from, salary_to) > (
+                        SELECT AVG(COALESCE(salary_from, salary_to))
+                        FROM vacancies
+                    )
+                """)
+
+                result = cur.fetchall()
+
+            return result
+
+        finally:
+            conn.close()
 
     def get_vacancies_with_keyword(self):
         """Метод для получения списка всех вакансий, в названии которых содержатся переданные в метод слова

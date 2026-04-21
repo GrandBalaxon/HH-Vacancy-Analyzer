@@ -203,7 +203,24 @@ class DBManager:
         finally:
             conn.close()
 
-    def get_vacancies_with_keyword(self):
+    def get_vacancies_with_keyword(self, keyword: str) -> list[tuple]:
         """Метод для получения списка всех вакансий, в названии которых содержатся переданные в метод слова
         (например python)."""
-        pass
+        conn = psycopg2.connect(dbname=self.database_name, **self.params)
+
+        try:
+            with conn.cursor() as cur:
+                cur.execute(
+                    """
+                    SELECT * FROM vacancies
+                    WHERE name ILIKE %s
+                """,
+                    (f"%{keyword}%",),
+                )
+
+                result = cur.fetchall()
+
+            return result
+
+        finally:
+            conn.close()

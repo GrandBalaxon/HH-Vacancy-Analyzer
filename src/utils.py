@@ -2,6 +2,8 @@ import json
 from pathlib import Path
 from typing import Optional, Dict, Any
 
+FALLBACK_COMPANIES = {"Yandex": "1740", "VK": "15478", "Sber": "3529"}
+
 
 def get_area_id(city_name: str) -> Optional[str]:
     """Возвращает id региона на HH по названию города."""
@@ -24,8 +26,3 @@ def get_area_id(city_name: str) -> Optional[str]:
         return None
 
     return search(areas)
-
-
-if __name__ == '__main__':
-    area_id = get_area_id("Ташкент")
-    print(area_id)

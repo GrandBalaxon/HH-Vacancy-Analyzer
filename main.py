@@ -4,7 +4,7 @@ from src.api.hhapi import HeadHunterApi
 from src.api.mockapi import MockApi
 from src.config import config
 from src.db_manager import DBManager
-from src.utils import get_area_id, FALLBACK_COMPANIES, print_menu, print_vacancy
+from src.utils import FALLBACK_COMPANIES, get_area_id, print_menu, print_vacancy
 
 COMPANIES = {
     "Yandex": "1740",
@@ -77,13 +77,13 @@ def user_interaction() -> None:
 
         if choice == "1":
             result = database.get_companies_and_vacancies_count()
-            for name, count in result:
-                print(f"{name}: {count} вакансий")
+            for i, (name, count) in enumerate(result, 1):
+                print(f"{i}. {name}: {count} вакансий")
 
         elif choice == "2":
             result = database.get_all_vacancies()
-            for row in result:
-                print_vacancy(row)
+            for i, row in enumerate(result, 1):
+                print_vacancy(row, i)
 
         elif choice == "3":
             avg_salary = database.get_avg_salary()
@@ -91,8 +91,8 @@ def user_interaction() -> None:
 
         elif choice == "4":
             result = database.get_vacancies_with_higher_salary()
-            for row in result:
-                print_vacancy(row)
+            for i, row in enumerate(result, 1):
+                print_vacancy(row, i)
 
         elif choice == "5":
             keyword = input("Введите ключевое слово: ")
@@ -101,8 +101,8 @@ def user_interaction() -> None:
             if not result:
                 print("Ничего не найдено.")
             else:
-                for row in result:
-                    print_vacancy(row)
+                for i, row in enumerate(result, 1):
+                    print_vacancy(row, i)
 
         elif choice == "0":
             print("Выход из программы.")

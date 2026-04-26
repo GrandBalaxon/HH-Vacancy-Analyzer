@@ -1,6 +1,6 @@
 import json
 from pathlib import Path
-from typing import Optional, Dict, Any
+from typing import Any, Dict, Optional
 
 FALLBACK_COMPANIES = {
     "Yandex": "1740",
@@ -38,6 +38,7 @@ def get_area_id(city_name: str) -> Optional[str]:
 
     return search(areas)
 
+
 def print_menu() -> None:
     """Выводит меню в консоль."""
     print("\nВыберите действие:")
@@ -47,6 +48,7 @@ def print_menu() -> None:
     print("4 — Вакансии с зарплатой выше средней")
     print("5 — Поиск вакансий по ключевому слову")
     print("0 — Выход\n")
+
 
 def format_salary(salary_from, salary_to):
     """Возвращает строку с зарплатой или 'Не указана'."""
@@ -60,8 +62,10 @@ def format_salary(salary_from, salary_to):
         return "Не указана"
 
 
-def print_vacancy(row):
+def print_vacancy(row, index=None):
     """Принимает кортеж (company, vacancy, salary_from, salary_to, url) и выводит строку."""
     company, vacancy, salary_from, salary_to, url = row
     salary_str = format_salary(salary_from, salary_to)
-    print(f"{company} | {vacancy} | {salary_str} | {url}")
+    prefix = f"{index}. " if index is not None else ""
+
+    print(f"{prefix}{company} | {vacancy} | {salary_str} | {url}")

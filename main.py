@@ -4,13 +4,13 @@ from src.api.hhapi import HeadHunterApi
 from src.api.mockapi import MockApi
 from src.config import config
 from src.db_manager import DBManager
-from src.utils import get_area_id, FALLBACK_COMPANIES, print_menu
+from src.utils import get_area_id, FALLBACK_COMPANIES, print_menu, print_vacancy
 
 COMPANIES = {
     "Yandex": "1740",
     "VK": "15478",
     "Sber": "3529",
-    "Tinkoff": "78638",
+    "T-Bank": "78638",
     "Ozon": "2180",
     "Alfa Bank": "80",
     "VTB": "4181",
@@ -73,7 +73,6 @@ def user_interaction() -> None:
 
     while True:
         print_menu()
-
         choice = input("Ваш выбор: ")
 
         if choice == "1":
@@ -84,8 +83,7 @@ def user_interaction() -> None:
         elif choice == "2":
             result = database.get_all_vacancies()
             for row in result:
-                company, vacancy, salary_from, salary_to, url = row
-                print(f"{company} | {vacancy} | {salary_from}-{salary_to} | {url}")
+                print_vacancy(row)
 
         elif choice == "3":
             avg_salary = database.get_avg_salary()
@@ -94,8 +92,7 @@ def user_interaction() -> None:
         elif choice == "4":
             result = database.get_vacancies_with_higher_salary()
             for row in result:
-                company, vacancy, salary_from, salary_to, url = row
-                print(f"{company} | {vacancy} | {salary_from}-{salary_to} | {url}")
+                print_vacancy(row)
 
         elif choice == "5":
             keyword = input("Введите ключевое слово: ")
@@ -105,8 +102,7 @@ def user_interaction() -> None:
                 print("Ничего не найдено.")
             else:
                 for row in result:
-                    company, vacancy, salary_from, salary_to, url = row
-                    print(f"{company} | {vacancy} | {salary_from}-{salary_to} | {url}")
+                    print_vacancy(row)
 
         elif choice == "0":
             print("Выход из программы.")

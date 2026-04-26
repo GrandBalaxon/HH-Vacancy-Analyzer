@@ -123,7 +123,7 @@ class DBManager:
                     FROM employers e
                     LEFT JOIN vacancies v 
                         ON e.employer_id = v.employer_id
-                    GROUP BY e.name
+                    GROUP BY e.employer_id, e.name
                     ORDER BY COUNT(v.vacancy_id) DESC
                 """)
 
@@ -167,15 +167,14 @@ class DBManager:
         try:
             with conn.cursor() as cur:
                 cur.execute("""
-                    SELECT AVG(
-                        COALESCE(salary_from, salary_to)
-                    )
-                    FROM vacancies;
+                    SELECT AVG((salary_from + salary_to) / 2)
+                    FROM vacancies
+                    WHERE salary_from IS NOT NULL AND salary_to IS NOT NULL;
                 """)
 
                 result = cur.fetchone()
 
-            return round(result[0]) if result[0] is not None else None
+            return round(result[0]) if result and result[0] is not None else None
 
         finally:
             conn.close()
@@ -196,10 +195,13 @@ class DBManager:
                     FROM employers e
                     INNER JOIN vacancies v 
                         ON e.employer_id = v.employer_id
-                    WHERE COALESCE(salary_from, salary_to) > (
-                        SELECT AVG(COALESCE(salary_from, salary_to))
+                    WHERE (v.salary_from + v.salary_to) / 2 > (
+                        SELECT AVG((salary_from + salary_to) / 2)
                         FROM vacancies
+                        WHERE salary_from IS NOT NULL AND salary_to IS NOT NULL
                     )
+                    AND v.salary_from IS NOT NULL 
+                    AND v.salary_to IS NOT NULL;
                 """)
 
                 result = cur.fetchall()

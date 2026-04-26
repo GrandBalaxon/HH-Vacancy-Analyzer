@@ -26,3 +26,13 @@ def get_area_id(city_name: str) -> Optional[str]:
         return None
 
     return search(areas)
+
+def print_menu() -> None:
+    """Выводит меню в консоль."""
+    print("\nВыберите действие:")
+    print("1 — Список компаний и количество вакансий")
+    print("2 — Все вакансии")
+    print("3 — Средняя зарплата")
+    print("4 — Вакансии с зарплатой выше средней")
+    print("5 — Поиск вакансий по ключевому слову")
+    print("0 — Выход\n")

@@ -4,7 +4,7 @@ from src.api.hhapi import HeadHunterApi
 from src.api.mockapi import MockApi
 from src.config import config
 from src.db_manager import DBManager
-from src.utils import get_area_id, FALLBACK_COMPANIES
+from src.utils import get_area_id, FALLBACK_COMPANIES, print_menu
 
 COMPANIES = {
     "Yandex": "1740",
@@ -72,13 +72,7 @@ def user_interaction() -> None:
     print("\nДанные успешно загружены в БД.")
 
     while True:
-        print("\nВыберите действие:")
-        print("1 — Список компаний и количество вакансий")
-        print("2 — Все вакансии")
-        print("3 — Средняя зарплата")
-        print("4 — Вакансии с зарплатой выше средней")
-        print("5 — Поиск вакансий по ключевому слову")
-        print("0 — Выход")
+        print_menu()
 
         choice = input("Ваш выбор: ")
 
